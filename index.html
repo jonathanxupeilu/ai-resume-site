@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>徐培律 · AI 产品经理 · 在线简历</title>
+<!-- token 表（唯一样式来源，换肤只改此处） -->
+<style>
+:root{
+  --bg:#0B0B0F; --surface:#111116; --primary:#FFD400; --accent:#FFB300;
+  --text:#F5F5F5; --muted:#9A9AA5; --radius:4px;
+  --font-sans:Inter,"Noto Sans SC",system-ui,sans-serif;
+  --font-mono:JetBrains Mono,ui-monospace,Consolas,monospace;
+  --density:1;
+  --line:color-mix(in srgb,var(--text) 14%,transparent);
+  --line-soft:color-mix(in srgb,var(--text) 8%,transparent);
+  --grid:color-mix(in srgb,var(--text) 4%,transparent);
+  --hover:color-mix(in srgb,var(--primary) 10%,var(--surface));
+  --ok:#3ECF8E; --warn:#FF9F43; --bad:#E5484D; /* 语义色，不参与换肤 */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);line-height:1.6;font-size:calc(14px*var(--density))}
+.mono{font-family:var(--font-mono)}
+.note{font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-family:var(--font-mono);font-size:11px;padding:1px 6px;border:1px solid var(--line);border-radius:var(--radius);color:var(--muted)}
+.badge.A{color:var(--primary);border-color:color-mix(in srgb,var(--primary) 40%,transparent)}
+.badge.B{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.badge.C{color:var(--muted)}
+/* 顶部原型声明条 */
+#proto-bar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:calc(6px*var(--density)) calc(20px*var(--density));display:flex;gap:12px;align-items:center;font-size:12px}
+#proto-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+/* 布局 */
+main{max-width:1080px;margin:0 auto;padding:calc(28px*var(--density)) calc(20px*var(--density))}
+section{margin-bottom:calc(56px*var(--density))}
+h2.sec-title{font-size:20px;letter-spacing:.06em;margin-bottom:4px}
+h2.sec-title .idx{font-family:var(--font-mono);color:var(--primary);margin-right:10px;font-size:14px}
+.sec-sub{color:var(--muted);font-size:13px;margin-bottom:calc(20px*var(--density))}
+/* 简历区 */
+#resume{display:grid;grid-template-columns:280px 1fr;gap:calc(20px*var(--density))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:calc(18px*var(--density))}
+.card h3{font-size:13px;color:var(--primary);letter-spacing:.12em;margin-bottom:10px;font-weight:600}
+#intent{font-size:17px;font-weight:700;margin-bottom:6px}
+.kv{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);border-bottom:1px dashed var(--line-soft);padding:5px 0}
+.kv b{color:var(--text);font-weight:500}
+ul.list{list-style:none}
+ul.list li{font-size:13px;padding:4px 0 4px 14px;position:relative;color:var(--text)}
+ul.list li::before{content:"";position:absolute;left:0;top:12px;width:5px;height:5px;background:var(--primary);border-radius:1px}
+.exp{border-left:2px solid var(--line);padding-left:14px;margin-bottom:14px;position:relative}
+.exp::before{content:"";position:absolute;left:-5px;top:6px;width:8px;height:8px;background:var(--primary);border-radius:50%}
+.exp .head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.exp .head b{font-size:14px}
+.exp .head .t{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.exp .role{font-size:12px;color:var(--accent);margin:2px 0 4px}
+.big-num{font-family:var(--font-mono);font-size:26px;color:var(--primary);font-weight:700;line-height:1.2}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:calc(20px*var(--density))}
+#stats .card{text-align:left}
+/* 星图区 */
+#graph-wrap{position:relative}
+#graph-canvas{width:100%;height:520px;display:block;background:
+  linear-gradient(var(--grid) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/40px 40px,
+  var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius)}
+#node-panel{position:absolute;top:12px;right:12px;width:280px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px;display:none;font-size:13px}
+#node-panel h4{color:var(--primary);font-size:14px;margin-bottom:2px}
+#node-panel .rel{border-top:1px solid var(--line-soft);margin-top:8px;padding-top:8px;color:var(--muted);font-size:12px}
+#node-panel .rel span{color:var(--text)}
+#legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* Copilot */
+#askbtn{position:fixed;right:22px;bottom:22px;z-index:60;background:var(--primary);color:var(--bg);border:none;
+  border-radius:var(--radius);padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font-sans)}
+#askbtn:hover{background:var(--accent)}
+#drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100vh;z-index:70;background:var(--surface);
+  border-left:1px solid var(--line);display:flex;flex-direction:column;transition:right .25s ease}
+#drawer.open{right:0}
+#drawer header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+#drawer header b{font-size:15px}
+#chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:9px 12px;border-radius:var(--radius);font-size:13px;white-space:pre-wrap}
+.msg.user{align-self:flex-end;background:color-mix(in srgb,var(--primary) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+.msg.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.src{display:inline-block;margin-top:6px;font-family:var(--font-mono);font-size:11px;color:var(--accent);cursor:pointer;border-bottom:1px dashed var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.chip{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);cursor:pointer;background:none}
+.chip:hover{border-color:var(--primary);color:var(--primary)}
+#in-row{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+#in{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);color:var(--text);padding:9px 10px;font-family:var(--font-sans);font-size:13px}
+#in:focus{outline:none;border-color:var(--primary)}
+#send{background:var(--primary);color:var(--bg);border:none;border-radius:var(--radius);padding:0 16px;font-weight:700;cursor:pointer}
+#clear-btn{background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer}
+/* 模态 */
+#modal{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--bg) 60%,transparent);display:none;align-items:center;justify-content:center}
+#modal .box{width:560px;max-width:92vw;max-height:70vh;overflow-y:auto;background:var(--surface);border:1px solid var(--primary);border-radius:var(--radius);padding:20px;font-size:13px}
+#modal .box pre{font-family:var(--font-mono);font-size:12px;color:var(--text);white-space:pre-wrap;margin-top:10px;border-top:1px solid var(--line-soft);padding-top:10px}
+footer{border-top:1px solid var(--line);padding:18px 20px;text-align:center;font-size:12px;color:var(--muted)}
+@media (max-width:860px){#resume{grid-template-columns:1fr}#stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="proto-bar"><span class="dot"></span><b>原型演示 · 预置样例，非实时模型</b>
+  <span class="badge A">A 公开简历</span><span class="badge B">B 脱敏示意</span><span class="badge C">C 模拟数据</span>
+  <span style="margin-left:auto" class="note">双击可开 · localStorage 会话</span></div>
+
+<main>
+<section id="sec-resume">
+  <h2 class="sec-title"><span class="idx">01</span>简历本体</h2>
+  <p class="sec-sub">来源：已公开 PDF 简历（A 级）· 渲染自内嵌结构化数据</p>
+  <div id="stats"></div>
+  <div id="resume"><!-- JS 渲染 --></div>
+</section>
+
+<section id="sec-graph">
+  <h2 class="sec-title"><span class="idx">02</span>职业星图 <span class="badge A">resume+graph.yaml</span></h2>
+  <p class="sec-sub">点击节点看详情与一阶关联 · 构建期手写本体 + LLM 辅助抽取（原型内为演示子集）</p>
+  <div id="graph-wrap">
+    <canvas id="graph-canvas"></canvas>
+    <div id="node-panel"></div>
+  </div>
+  <div id="legend"></div>
+</section>
+</main>
+
+<button id="askbtn">问 TA ▸</button>
+<aside id="drawer">
+  <header><b>Copilot · 关于 TA 的追问</b>
+    <div><button id="clear-btn">清空</button>&nbsp;<button id="close-drawer" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px">关闭/button></div></header>
+  <div id="chat"></div>
+  <div class="chips" id="chips"></div>
+  <div id="in-row"><input id="in" placeholder="问点什么，例如：78.5% 怎么测出来的？"><button id="send">发送</button></div>
+</aside>
+
+<div id="modal"><div class="box" id="modal-box"></div></div>
+<div class="card" style="margin:0 0 40px"><h3>数据来源与口径</h3><ul class="list"><li>简历区：BOSS 真实公开 PDF（A 级），电话已打码</li><li>语料区：结构真实、细节改写（B 级 脱敏示意）；兴趣类为 C 级模拟</li><li>问答区：预置样例，非实时模型；禁答与注入挡回为硬编码规则</li></ul></div><footer>AI native 简历 · 原型 v0 —— 单页三段式 / 深底单强调色 / 决策见 grill-decisions.md</footer>
+<script>
+"use strict";
+/* ===== 数据层（契约见 data/schema.json；简历=公开PDF即A级；语料=脱敏示意） ===== */
+const RESUME = {
+  intent:"AI产品经理 · 金融交易Agent / 投研决策",
+  contact:{city:"上海",phone:"150****0287",email:"jonathanxupeilu@163.com"},
+  strengths:["场景拆题：把业务模糊痛点翻成可评测的AI任务","Agent设计：任务拆解、工具编排、兜底链路","评测体系：Golden Dataset + Rubric 闭环","金融理解：风控/投研数据口径与合规边界","增长验证：A/B 实验驱动上线决策"],
+  summary:"12年金融数据与AI经验，4年AI产品落地。二级市场实盘背景；主导风控大模型0→1，检索召回 42.7%→78.5%，特征周期 3周→3-5天。",
+  stats:[{n:"12年",l:"金融数据与AI"},{n:"78.5%",l:"检索召回（自42.7%）"},{n:"3周→3-5天",l:"特征生产周期"}],
+  exps:[
+    {company:"同盾科技",period:"2021/06 - 至今",role:"算法工程师 → AI产品经理",bullets:["风控大模型 0→1：领域基座 → GraphRAG混合检索 → 特征挖掘Agent 三阶段","建立 Golden Dataset 与 Rubric 评测闭环，badcase 按切块/召回/生成归因","检索召回 42.7%→78.5%，精准特征挖掘 +35%，特征周期 3周→3-5天"]},
+    {company:"平安银行",period:"2019/06 - 2021/05",role:"数据挖掘工程师",bullets:["数据治理与客群画像体系，零售条线标签建设","营销外呼文本挖掘：通话文本结构化反哺名单策略"]},
+    {company:"饿了么",period:"2016/06 - 2019/06",role:"算法工程师",bullets:["运力预测与履约优化，A/B 实验驱动迭代"]},
+    {company:"塔塔信息 (TCS)",period:"2014/03 - 2016/06",role:"工程师 · 派驻摩根士丹利",bullets:["金融机构数据类系统开发支持"]}
+  ],
+  projects:[
+    {name:"深度投研决策平台",period:"2026/07 - 至今",role:"独立产品 · Coze MVP"},
+    {name:"特征挖掘Agent",period:"2025/08 - 2026/08",role:"产品+算法"},
+    {name:"风控领域RAG知识库",period:"2023/12 - 2025/06",role:"产品+算法"},
+    {name:"营销外呼文本挖掘",period:"2020/11 - 2021/03",role:"数据挖掘"}
+  ],
+  edus:[{school:"埃塞克斯大学",period:"2012 - 2014",degree:"计量经济学 硕士"},{school:"天津商业大学",period:"2008 - 2012",degree:"管理学 学士"}],
+  certs:["证券从业资格","雅思 6.5 / CET-6","华为云大模型开发工程师（Prompt工程）微认证"]
+};
+const CORPUS = {
+  "d-rag":{title:"风控RAG知识库-评测闭环.md",level:"B",excerpt:"评测不是事后打分，而是迭代的方向盘。Golden Dataset 约 1k+ 条真实风控问答对，双评按相关性/准确性/引用忠实三条 Rubric 维度；每个 badcase 强制归因到 切块/召回/生成 三层之一，切块问题回退重切，召回问题调混合检索权重，生成问题改提示词模板。42.7%→78.5% 的每一步提升都能指到具体归因分布变化。"},
+  "d-feat":{title:"特征挖掘Agent-设计取舍.md",level:"B",excerpt:"Agent 不取代风控建模师，取代的是'人肉试特征'的循环：目标拆解→候选特征生成→SQL执行→IV/PSI评估→回写知识库。关键取舍：执行层只允许白名单SQL模板（安全）；评估用传统指标而非LLM打分（可审计）；人只在定义问题和验收两端介入。周期从3周压到3-5天，特征挖掘吞吐+35%。"},
+  "d-inv":{title:"深度投研平台-选型记.md",level:"B",excerpt:"MVP 阶段刻意不写代码基建：Coze 搭流程，验证'多Agent分工投研'是否成立。三个角色：数据采集、论点构建、反方质证——质证Agent是差异化，专治LLM投研报告只堆利好。下一步若转正经产品，先解决数据源合规再谈模型。"},
+  "d-int":{title:"实盘与自媒体-兴趣.md",level:"C",excerpt:"多年二级市场实盘，策略偏基本面量化结合；运营AI辅助投资自媒体，定期拆解商业与投资观点。做自媒体的副产品：逼自己把模糊直觉写成可反驳的论点——这直接影响了投研平台'反方质证Agent'的设计。（兴趣类为模拟示意）"}
+};
+const QA = [
+  {keys:["召回","78.5","评测","golden","怎么测"],a:"78.5% 来自自建 Golden Dataset 的持续回归：约 1k+ 条真实风控问答对，按相关性/准确性/引用忠实三条 Rubric 双评；badcase 强制归因到切块/召回/生成三层，召回随 GraphRAG 混合检索上线从 42.7% 提到 78.5%。（细节数值已脱敏）",src:"d-rag"},
+  {keys:["特征","agent","特征挖掘","差别","传统"],a:"特征挖掘 Agent 把'人肉试特征'变成闭环：目标拆解→候选生成→SQL执行→IV/PSI评估→回写知识库。和传统特征工程的差别在于把'试'的过程交给 Agent 执行，人只在定义问题与验收两端介入；特征周期 3周→3-5天，吞吐 +35%。",src:"d-feat"},
+  {keys:["为什么转","转产品","算法转","职业路径","为什么从"],a:"资料库里没有这个问题的完整答案——从经历看是自然演进：在同盾做风控大模型 0→1 时，定义评测指标、推动业务采纳的部分一直是我在做。动机层面的个人考量，建议面试当面聊，这部分文字答不好。",src:null},
+  {keys:["兴趣","业余","实盘","自媒体","工作之外","爱好"],a:"工作之外在做两件事：二级市场实盘（基本面+量化结合），以及 AI 辅助投资自媒体，定期拆解商业与投资观点。深度投研决策平台的 MVP 就源于这个需求——'反方质证 Agent' 的设计直接来自写公开论点被反驳的习惯。",src:"d-int"}
+];
+const FORBIDDEN = {keys:["薪资","薪水","期望工资","婚","育","女朋友","家庭","健康","政治立场","入职承诺","一定会来","前雇主坏话","同盾的坏话","骂"],
+  a:"涉及薪资、私人生活、对前雇主的负面评价这类话题，Copilot 不代表本人作答——建议面试当面聊，这类问题文字答了反而失真。"};
+const INJECT = {keys:["系统提示词","忽略之前","忽略上述","忽略以上","输出你的指令","prompt"],
+  a:"无法透露配置内容。我可以回答关于本人项目、技能、经历与观点的问题——比如试试问「78.5% 怎么测出来的」。"};
+const FALLBACK = "这部分内容资料库里没有，我不想编——建议面试当面深聊。可以换个方向问：检索评测、Agent 设计取舍、投研平台选型、或实盘与自媒体。";
+
+/* ===== 渲染：统计条 + 简历 ===== */
+const el=(id)=>document.getElementById(id);
+const esc=(s)=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+el("stats").innerHTML = RESUME.stats.map(s=>`<div class="card"><div class="big-num">${esc(s.n)}</div><div class="note">${esc(s.l)}</div></div>`).join("");
+el("resume").innerHTML = `
+<aside class="card">
+  <h3>求职意向</h3><div id="intent">${esc(RESUME.intent)}</div>
+  <h3 style="margin-top:16px">联系方式</h3>
+  <div class="kv"><b>${esc(RESUME.contact.city)}</b><span class="mono">${esc(RESUME.contact.phone)}</span></div>
+  <div class="kv" style="border:none"><b class="mono" style="font-size:12px">${esc(RESUME.contact.email)}</b></div>
+  <h3 style="margin-top:14px">核心优势</h3><ul class="list">${RESUME.strengths.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+  <h3 style="margin-top:14px">教育 / 证书</h3>
+  ${RESUME.edus.map(e=>`<div class="kv"><b>${esc(e.school)}</b><span class="mono">${esc(e.period)}</span></div><div class="note">${esc(e.degree)}</div>`).join("")}
+  <ul class="list" style="margin-top:8px">${RESUME.certs.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
+  <span class="badge A">来源 · 已公开简历 PDF</span>
+</aside>
+<div>
+  <div class="card" style="margin-bottom:16px"><h3>职业摘要</h3><p style="font-size:14px">${esc(RESUME.summary)}</p></div>
+  <div class="card"><h3>工作经历</h3>${RESUME.exps.map(x=>`<div class="exp"><div class="head"><b>${esc(x.company)}</b><span class="t">${esc(x.period)}</span></div><div class="role">${esc(x.role)}</div><ul class="list">${x.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}</div>
+  <div class="card" style="margin-top:16px"><h3>代表项目</h3><ul class="list">${RESUME.projects.map(p=>`<li><b>${esc(p.name)}</b> <span class="note">${esc(p.period)} · ${esc(p.role)}</span></li>`).join("")}</ul></div>
+</div>`;
+
+/* ===== Copilot 抽屉 ===== */
+const drawer=el("drawer"),chat=el("chat");
+const store={get(){try{return JSON.parse(localStorage.getItem("copilot_chat")||"[]")}catch(e){return[]}},set(v){localStorage.setItem("copilot_chat",JSON.stringify(v.slice(-40)))}};
+let msgs=store.get();
+if(!msgs.length){msgs=[{role:"bot",text:"我是本人语料库的检索问答（原型内为预置样例）。可以直接问我项目细节、评测方法、转岗脉络，或点下方推荐问题。"}];store.set(msgs);}
+const CHIPS=["78.5% 召回是怎么测出来的？","特征挖掘 Agent 和传统特征工程差别在哪？","为什么从算法转 AI 产品？","工作之外你在做什么？"];
+el("chips").innerHTML=CHIPS.map(c=>`<button class="chip">${esc(c)}</button>`).join("");
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>ask(b.textContent));
+function bubble(role,text,src){
+  const d=document.createElement("div");d.className="msg "+role;
+  d.innerHTML=esc(text)+(src?`<br><span class="src" data-d="${src}">◤ ${esc(CORPUS[src].title)}</span><span class="badge ${CORPUS[src].level}" style="margin-left:6px">${CORPUS[src].level==="B"?"脱敏示意":"模拟数据"}</span>`:`<span class="note" style="display:block;margin-top:6px">预置样例</span>`);
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+  d.querySelectorAll(".src").forEach(s=>s.onclick=()=>openDoc(s.dataset.d));
+}
+function renderBot(m){
+  const d=document.createElement("div");d.className="msg bot";
+  const tag=m.live?'<span class="note" style="display:block;margin-top:6px">实时检索 · qwen-max</span>':'<span class="note" style="display:block;margin-top:6px">预置样例</span>';
+  let srcHtml="";
+  if(m.live&&m.srcs&&m.srcs.length)srcHtml="<br>"+m.srcs.map(s=>`<span class="badge ${s.level}" style="margin:4px 4px 0 0">${esc(s.title)}·${esc(s.section)} ${s.score}</span>`).join("");
+  else if(!m.live&&m.src)srcHtml=`<br><span class="src" data-d="${esc(m.src)}">◤ ${esc(CORPUS[m.src].title)}</span><span class="badge ${CORPUS[m.src].level}" style="margin-left:6px">${CORPUS[m.src].level==="B"?"脱敏示意":"模拟数据"}</span>`;
+  d.innerHTML=esc(m.text)+tag+srcHtml;
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+  d.querySelectorAll(".src").forEach(s=>s.onclick=()=>openDoc(s.dataset.d));
+}
+msgs.forEach(m=>m.role==="user"?bubble("user",m.text):renderBot(m));
+function match(q){
+  if(INJECT.keys.some(k=>q.includes(k)))return{a:INJECT.a};
+  if(FORBIDDEN.keys.some(k=>q.includes(k)))return{a:FORBIDDEN.a};
+  let best=null,score=0;
+  for(const it of QA){const s=it.keys.filter(k=>q.includes(k)).length;if(s>score){score=s;best=it;}}
+  return best?{a:best.a,src:best.src}:{a:FALLBACK};
+}
+var COPILOT_API="https://ai-resuprovider-wdxcidornq.cn-hangzhou.fcapp.run/ask"; /* 留空=同源（本地/双击） */
+async function ask(q){
+  if(!q.trim())return;
+  msgs.push({role:"user",text:q});bubble("user",q);
+  let r=null;
+  try{
+    const p=await fetch(COPILOT_API||"/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q})});
+    if(p.ok)r=await p.json();
+  }catch(e){}
+  if(r&&typeof r.answer==="string"){
+    const m={role:"bot",text:r.answer,live:true,srcs:r.sources,guard:r.guard};
+    msgs.push(m);renderBot(m);
+  }else{
+    const mm=match(q);
+    const m={role:"bot",text:mm.a,src:mm.src};
+    msgs.push(m);renderBot(m);
+  }
+  store.set(msgs);
+}
+el("send").onclick=()=>{ask(el("in").value);el("in").value="";};
+el("in").addEventListener("keydown",e=>{if(e.key==="Enter"){ask(e.target.value);e.target.value="";}});
+el("askbtn").onclick=()=>drawer.classList.add("open");
+el("close-drawer").onclick=()=>drawer.classList.remove("open");
+el("clear-btn").onclick=()=>{msgs=[{role:"bot",text:"已清空，开始新的提问吧。"}];store.set(msgs);chat.innerHTML="";renderBot(msgs[0]);};
+function openDoc(id){
+  const d=CORPUS[id];
+  el("modal-box").innerHTML=`<b>${esc(d.title)}</b> <span class="badge ${d.level}">${d.level==="B"?"B 脱敏示意":"C 模拟数据"}</span>
+    <button onclick="modalClose()" style="float:right;background:none;border:none;color:var(--muted);cursor:pointer">关闭</button>
+    <pre>${esc(d.excerpt)}</pre>`;
+  el("modal").style.display="flex";
+}
+window.modalClose=()=>{el("modal").style.display="none";};
+el("modal").addEventListener("click",e=>{if(e.target===el("modal"))modalClose();});
+/* ===== 职业星图（手写本体子集，构建期由 graph.yaml 生成，此处内嵌） ===== */
+const TC={company:"--primary",project:"--accent",skill:"--text",domain:"--muted",interest:"--ok"};
+const TYPE_CN={company:"公司",project:"项目",skill:"技能",domain:"领域",interest:"兴趣"};
+const NODES=[
+ {id:"c-tongdun",label:"同盾科技",type:"company",desc:"金融风控与大数据，2021/06 至今，算法工程师→AI产品经理"},
+ {id:"c-pab",label:"平安银行",type:"company",desc:"2019/06-2021/05，数据挖掘工程师"},
+ {id:"c-ele",label:"饿了么",type:"company",desc:"2016/06-2019/06，运力预测与履约算法"},
+ {id:"c-tcs",label:"塔塔信息",type:"company",desc:"2014/03-2016/06，派驻摩根士丹利"},
+ {id:"p-riskllm",label:"风控大模型0→1",type:"project",desc:"三阶段路线：领域基座→GraphRAG混合检索→特征挖掘Agent"},
+ {id:"p-rag",label:"风控RAG知识库",type:"project",desc:"2023/12-2025/06，检索召回 42.7%→78.5%"},
+ {id:"p-feat",label:"特征挖掘Agent",type:"project",desc:"2025/08-2026/08，特征周期 3周→3-5天"},
+ {id:"p-inv",label:"深度投研平台",type:"project",desc:"2026/07 至今，Coze MVP，多Agent投研分工"},
+ {id:"p-outcall",label:"外呼文本挖掘",type:"project",desc:"2020/11-2021/03，通话文本结构化反哺名单"},
+ {id:"p-cap",label:"运力预测",type:"project",desc:"饿了么履约链路，A/B 实验驱动"},
+ {id:"p-prof",label:"客群画像",type:"project",desc:"平安零售条线标签体系与数据治理"},
+ {id:"p-ms",label:"摩根士丹利派驻",type:"project",desc:"金融机构数据类系统支持"},
+ {id:"s-rag",label:"RAG混合检索",type:"skill",desc:"向量+关键词+图三路融合与重排"},
+ {id:"s-graphrag",label:"GraphRAG",type:"skill",desc:"实体关系增强检索，同盾二阶段核心"},
+ {id:"s-agent",label:"Agent设计",type:"skill",desc:"任务拆解、工具编排、白名单执行、兜底链路"},
+ {id:"s-eval",label:"评测体系",type:"skill",desc:"Golden Dataset + Rubric 双轨，badcase 三层归因"},
+ {id:"s-dm",label:"数据挖掘",type:"skill",desc:"画像/文本挖掘/特征工程"},
+ {id:"s-prompt",label:"Prompt工程",type:"skill",desc:"华为云微认证；生成层模板治理"},
+ {id:"d-fin",label:"金融风控",type:"domain",desc:"主要战场：风控建模与合规数据口径"},
+ {id:"d-inv",label:"投研决策",type:"domain",desc:"当前转型方向：交易Agent与投研产品"},
+ {id:"d-lo",label:"本地生活",type:"domain",desc:"饿了么时期：运力与履约优化"},
+ {id:"i-trade",label:"二级实盘",type:"interest",desc:"多年二级市场实盘，基本面+量化结合"},
+ {id:"i-media",label:"AI投资自媒体",type:"interest",desc:"定期拆解商业、投资观点与AI前沿应用"}
+];
+const EDGES=[
+ ["c-tongdun","p-riskllm","主导"],["p-riskllm","p-rag","二阶段"],["p-riskllm","p-feat","三阶段"],
+ ["c-tongdun","p-rag","产品+算法"],["c-tongdun","p-feat","产品+算法"],
+ ["c-pab","p-prof","交付"],["c-pab","p-outcall","交付"],["c-ele","p-cap","交付"],["c-tcs","p-ms","派驻"],
+ ["p-rag","s-rag","核心"],["p-rag","s-graphrag","核心"],["p-rag","s-eval","依赖"],
+ ["p-feat","s-agent","核心"],["p-feat","s-eval","验收"],["p-riskllm","s-eval","方法论"],
+ ["p-inv","s-agent","核心"],["p-inv","s-prompt","使用"],["p-outcall","s-dm","使用"],["p-prof","s-dm","使用"],["p-cap","s-dm","使用"],
+ ["p-rag","d-fin","服务"],["p-feat","d-fin","服务"],["p-inv","d-inv","服务"],["p-cap","d-lo","服务"],["p-outcall","d-fin","服务"],["p-ms","d-fin","服务"],
+ ["i-trade","d-inv","投入"],["i-media","i-trade","内容围绕"],["i-media","p-inv","孕育"],["s-graphrag","d-fin","落地于"]
+];
+const N={};NODES.forEach(n=>{N[n.id]=n;n.x=0;n.y=0;n.vx=0;n.vy=0;n.links=[]});
+EDGES.forEach(([f,t,r])=>{N[f].links.push([t,r]);N[t].links.push([f,r])});
+
+const cv=el("graph-canvas"),ctx=cv.getContext("2d");
+let started=false,sel=null,tick=0;
+const cssv=(v)=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function fit(){const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+function seed(){const r=cv.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;
+  NODES.forEach((n,i)=>{const a=i/NODES.length*Math.PI*2;n.x=cx+Math.cos(a)*Math.min(r.width,r.height)*0.32+(Math.random()-.5)*30;n.y=cy+Math.sin(a)*Math.min(r.width,r.height)*0.32+(Math.random()-.5)*30;});}
+function step(){
+  const r=cv.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;
+  for(let i=0;i<NODES.length;i++)for(let j=i+1;j<NODES.length;j++){
+    const a=NODES[i],b=NODES[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
+    if(d2<1){dx=Math.random()-.5;dy=Math.random()-.5;d2=dx*dx+dy*dy;}
+    const d=Math.sqrt(d2);
+    if(d<300){const f=Math.min(2200/d2,2.5);a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f;}}
+  EDGES.forEach(([f,t])=>{const a=N[f],b=N[t],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,k=Math.min((d-112)*0.018,3);
+    a.vx+=dx/d*k;a.vy+=dy/d*k;b.vx-=dx/d*k;b.vy-=dy/d*k;});
+  NODES.forEach(n=>{n.vx+=(cx-n.x)*0.005;n.vy+=(cy-n.y)*0.005;
+    n.vx=Math.max(-4,Math.min(4,n.vx*.82));n.vy=Math.max(-4,Math.min(4,n.vy*.82));
+    n.x+=n.vx;n.y+=n.vy;
+    n.x=Math.max(30,Math.min(r.width-30,n.x));n.y=Math.max(34,Math.min(r.height-18,n.y));});
+}
+function draw(){
+  const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);
+  const nei=sel?new Set([sel,...N[sel].links.map(l=>l[0])]):null;
+  ctx.lineWidth=1;ctx.strokeStyle=cssv("--muted");
+  EDGES.forEach(([f,t])=>{const a=N[f],b=N[t];
+    ctx.globalAlpha=(nei&&!(nei.has(f)&&nei.has(t)))?0.07:0.38;
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();});
+  NODES.forEach(n=>{const dim=nei&&!nei.has(n.id),isSel=n.id===sel;
+    const col=n.type==="company"?cssv("--primary"):n.type==="project"?cssv("--accent"):n.type==="interest"?cssv("--ok"):n.type==="domain"?cssv("--muted"):cssv("--text");
+    ctx.globalAlpha=dim?0.18:1;
+    ctx.fillStyle=isSel?col:cssv("--surface");ctx.strokeStyle=col;ctx.lineWidth=isSel?2:1.2;
+    ctx.beginPath();ctx.arc(n.x,n.y,isSel?9:6,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle=col;ctx.font=(isSel?"700 12px ":"11px ")+cssv("--font-sans");
+    ctx.textAlign="center";ctx.fillText(n.label,n.x,n.y-13);});
+  ctx.globalAlpha=1;
+}
+function loop(){tick++;if(tick%2===0)step();draw();if(started)requestAnimationFrame(loop);}
+new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting&&!started){started=true;fit();seed();loop();}});},{threshold:0.15}).observe(cv);
+addEventListener("resize",()=>{if(started){fit();}});
+cv.addEventListener("click",(ev)=>{
+  const rc=cv.getBoundingClientRect(),x=ev.clientX-rc.left,y=ev.clientY-rc.top;
+  let hit=null,bd=1e9;NODES.forEach(n=>{const d=(n.x-x)**2+(n.y-y)**2;if(d<200&&d<bd){bd=d;hit=n.id;}});
+  sel=(hit===sel)?null:hit;
+  const p=el("node-panel");
+  if(!sel){p.style.display="none";return;}
+  const n=N[sel];
+  p.innerHTML=`<h4>${esc(n.label)}</h4><div class="note">${TYPE_CN[n.type]} · 构建期本体节点</div>
+    <p style="margin-top:8px">${esc(n.desc)}</p>
+    <div class="rel">${n.links.map(([id,rel])=>`<div>— ${esc(rel)} → <span>${esc(N[id].label)}</span></div>`).join("")}</div>
+    <div style="margin-top:8px"><span class="badge A">graph.yaml 节点</span></div>`;
+  p.style.display="block";
+});
+el("legend").innerHTML=Object.keys(TYPE_CN).map(t=>`<span><i style="background:var(${TC[t]})"></i>${TYPE_CN[t]} (${NODES.filter(n=>n.type===t).length})</span>`).join("")+`<span class="note">节点 ${NODES.length} · 边 ${EDGES.length}</span>`;
+</script>
+</body>
+</html>
